@@ -105,7 +105,7 @@ def parse_with_claude(pdf_text: str) -> dict:
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": f"Текст квитанции:\n\n{pdf_text}"}]
     )
-    raw = response.content[0].text.strip()
+    raw = "".join(b.text for b in response.content if b.type == "text").strip()
     if raw.startswith("```"):
         raw = raw.split("```")[1]
         if raw.startswith("json"):
